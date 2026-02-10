@@ -1,21 +1,29 @@
 <?php
-return \TYPO3\CMS\Core\Type\Map::fromEntries([
-    \TYPO3\CMS\Core\Security\ContentSecurityPolicy\Scope::frontend(),
-    new \TYPO3\CMS\Core\Security\ContentSecurityPolicy\MutationCollection(
-        new \TYPO3\CMS\Core\Security\ContentSecurityPolicy\Mutation(
-            \TYPO3\CMS\Core\Security\ContentSecurityPolicy\MutationMode::Extend,
-            \TYPO3\CMS\Core\Security\ContentSecurityPolicy\Directive::ScriptSrc,
-            new \TYPO3\CMS\Core\Security\ContentSecurityPolicy\UriValue('www.googletagmanager.com'),
+use TYPO3\CMS\Core\Security\ContentSecurityPolicy\Directive;
+use TYPO3\CMS\Core\Security\ContentSecurityPolicy\Mutation;
+use TYPO3\CMS\Core\Security\ContentSecurityPolicy\MutationCollection;
+use TYPO3\CMS\Core\Security\ContentSecurityPolicy\MutationMode;
+use TYPO3\CMS\Core\Security\ContentSecurityPolicy\Scope;
+use TYPO3\CMS\Core\Security\ContentSecurityPolicy\UriValue;
+use TYPO3\CMS\Core\Type\Map;
+
+return Map::fromEntries([
+    Scope::frontend(),
+    new MutationCollection(
+        new Mutation(
+            MutationMode::Extend,
+            Directive::ScriptSrc,
+            new UriValue('www.googletagmanager.com'),
         ),
-        new \TYPO3\CMS\Core\Security\ContentSecurityPolicy\Mutation(
-            \TYPO3\CMS\Core\Security\ContentSecurityPolicy\MutationMode::Extend,
-            \TYPO3\CMS\Core\Security\ContentSecurityPolicy\Directive::DefaultSrc,
-            new \TYPO3\CMS\Core\Security\ContentSecurityPolicy\UriValue('www.google-analytics.com'),
+        new Mutation(
+            MutationMode::Extend,
+            Directive::DefaultSrc,
+            new UriValue('www.google-analytics.com'),
         ),
-        new \TYPO3\CMS\Core\Security\ContentSecurityPolicy\Mutation(
-            \TYPO3\CMS\Core\Security\ContentSecurityPolicy\MutationMode::Extend,
-            \TYPO3\CMS\Core\Security\ContentSecurityPolicy\Directive::ImgSrc,
-            new \TYPO3\CMS\Core\Security\ContentSecurityPolicy\UriValue('www.google-analytics.com'),
+        new Mutation(
+            MutationMode::Extend,
+            Directive::ImgSrc,
+            new UriValue('www.google-analytics.com'),
         ),
     )
 ]);

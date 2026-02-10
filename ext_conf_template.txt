@@ -1,0 +1,2 @@
+# cat=Google Analytics; type=string; label=Tracking/Measurement ID
+analyticsId =
